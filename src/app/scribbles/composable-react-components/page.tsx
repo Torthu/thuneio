@@ -8,6 +8,13 @@ import {
   Section,
   SectionHeader,
 } from "@/components";
+import Quote from "@/components/atoms/Quote";
+
+export const metadata = {
+  title: "Composable React Components | Thune.io",
+  description:
+    "Exploring composition in React components and proposing patterns to achieve it.",
+};
 
 const codeExample = `const scream = str => str.toUpperCase();
 const exclaim = str => \`\${str}!\`;
@@ -114,6 +121,25 @@ export const Popup = ({ header, body, footer, children, ...rest }: PopupProps) =
 
 `;
 
+const buttonMoleculeExample = `
+// Imagine you have two atoms: Button and Icon
+import { Button, ButtonProps } from "./Button";
+import { Icon, IconProps } from "./Icon";
+
+/** 
+ * IconButton is a molecule that insists on only displaying an icon
+ * It also forces the user to provide a title for accessibility.
+ */
+export interface IconButtonProps extends Omit<ButtonProps, "children"> {
+    icon: string;
+    title: string;
+};
+
+export const IconButton = ({ icon, ...rest }: IconButtonProps) => {
+    return <Button {...rest}><Icon src={icon} /></Button>;
+};
+`;
+
 export default function Page() {
   return (
     <Article>
@@ -167,6 +193,12 @@ export default function Page() {
           doing things like rendering a button as an anchor tag and think about
           semantic html by for instance rendering a Card component as a section.
         </P>
+
+        <Quote>
+          Rule 1:
+          <br /> Render as you wish
+        </Quote>
+
         <H3>Dynamic props: the magic ...rest &quot;splat&quot;</H3>
         <P>Making the props dynamic is easier, we simply splat and pass on.</P>
         <CodeBlock code={dynamicFunctionCall} language="javascript" />
@@ -188,6 +220,12 @@ export default function Page() {
           code={`<Component as="button" onClick={console.log}} />`}
           language="javascript"
         />
+
+        <Quote>
+          Rule 2:
+          <br /> Splat and pass
+        </Quote>
+
         <H3>Children</H3>
         <P>In Vue.js and Angular we have slots, in React we have children.</P>
         <P>
@@ -219,6 +257,10 @@ export default function Page() {
           the point that we can use the Component as a base for all our
           components.
         </P>
+        <Quote>
+          Rule 3:
+          <br /> Always place the slot
+        </Quote>
       </Section>
       <Section>
         <SectionHeader>Composable styling with Tailwind</SectionHeader>
@@ -239,6 +281,18 @@ export default function Page() {
           significant the further out in the React component hierarchy that it
           is passed.
         </P>
+
+        <Quote>
+          Rule 4:
+          <br /> Compose the class
+        </Quote>
+
+        <H3>Summary: The four rules of composable React components</H3>
+
+        <P>Rule 1: Render as you wish</P>
+        <P>Rule 2: Splat and pass</P>
+        <P>Rule 3: Always place the slot</P>
+        <P>Rule 4: Compose the class</P>
       </Section>
       <Section>
         <SectionHeader>Atomic design: the reusability pyramid</SectionHeader>
@@ -276,9 +330,14 @@ export default function Page() {
           counterparts.
         </P>
 
-        <CodeBlock code={popupExample} language="typescript" />
+        <P>
+          There are two strategies you can employ when building molecules,
+          expose the interfaces of the inner atoms or create a specialised
+          interface for the molecule.
+        </P>
 
-        <P>How is the example above re-usable?</P>
+        <H3>Exposing the interfaces of the inner atoms</H3>
+        <CodeBlock code={popupExample} language="typescript" />
         <P>
           The Popup is created using multiple building blocks. It also uses
           interfaces in order to allow you to customize each atom within the
@@ -287,6 +346,15 @@ export default function Page() {
         <P>
           Additionally, it serves as a living example of how to build a new
           Popup component if it fails to serve your concrete need.
+        </P>
+
+        <H3>Creating a specialised interface for the molecule</H3>
+        <CodeBlock code={buttonMoleculeExample} language="typescript" />
+        <P>
+          In this case we limit the user to passing an icon and at the same time
+          force a title. We intentionally limit the composability and dynamicity
+          of the Button atom, while at the same time providing an example of how
+          to use the Button atom in a different scenario.
         </P>
 
         <H3>Organisms</H3>
@@ -321,14 +389,30 @@ export default function Page() {
           In this article we have looked at some tricks that makes composing
           React components joyful.
         </P>
+
         <P>
           We have talked about how to make a base component that takes in as=""
           (which component to render as), className="" (a composable class list
           that is merged), children and ...rest and passes them on to react-dom.
         </P>
+
         <P>
           We have also talked about the Atomic Design pattern and how to use it
           to make your components more reusable.
+        </P>
+
+        <H3>Further reading</H3>
+        <P>
+          I'm working on a component system based on this trail of thought
+          called JacketUI Components, check out the{" "}
+          <A href="https://github.com/Torthu/jacketui/blob/main/packages/base/src/base/BaseComponent.tsx">
+            BaseComponent
+          </A>{" "}
+          and{" "}
+          <A href="https://github.com/Torthu/jacketui/tree/main/packages/components">
+            components built on top of it
+          </A>
+          .
         </P>
       </Section>
     </Article>

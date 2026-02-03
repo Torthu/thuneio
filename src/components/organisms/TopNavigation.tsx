@@ -1,4 +1,5 @@
-import { Avatar, Button, FlexRow } from "../atoms";
+import { Avatar, Button } from "../atoms";
+import { FlexRow } from "@torthu/jacketui-components";
 
 const NavItem = (props: any) => (
   <Button variant="navigation" as="a" {...props} className="" />
@@ -6,8 +7,8 @@ const NavItem = (props: any) => (
 
 export default function TopNavigation() {
   return (
-    <FlexRow className="mx-auto gap-2 w-full p-4 border-b border-gray-400 dark:border-gray-600 print:hidden items-center space-between">
-      <FlexRow className="items-center gap-2">
+    <FlexRow className="mx-auto gap-2 w-full p-4 border-b border-gray-400 dark:border-gray-600 print:hidden items-center justify-between">
+      <FlexRow as="a" href="/" className="items-center gap-2">
         <Avatar
           variant="small"
           className="print:w-16 print:h-16"
@@ -18,7 +19,7 @@ export default function TopNavigation() {
 
       <FlexRow className="gap-2 justify-end">
         <NavItem href="/cv">CV</NavItem>
-        <NavItem href="/scribbles">Notes & Scribbles</NavItem>
+        <NavItem href="/scribbles">Scribbles</NavItem>
       </FlexRow>
     </FlexRow>
   );

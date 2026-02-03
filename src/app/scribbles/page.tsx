@@ -14,6 +14,18 @@ export default function DesignSystems() {
 
       <FlexCol variant="tight">
         <H2>
+          <A href="/scribbles/composable-react-components">
+            Composable React Components
+          </A>
+        </H2>
+        <FlexRow className="flex-col md:flex-row gap-2">
+          <DateDisplay as="span" date={new Date("2025-12-10")} />
+          <span>Composability and reusability in React components.</span>
+        </FlexRow>
+      </FlexCol>
+
+      <FlexCol variant="tight">
+        <H2>
           <A href="/scribbles/digital-uavhengighet-hva-med-appene">
             Digital uavhengighet: hva med alle disse viktige appene da?
           </A>

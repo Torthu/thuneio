@@ -19,3 +19,4 @@ export { default as TextArea } from "./TextArea";
 export { default as View } from "./View";
 export * from "./Section";
 export * from "./Article";
+export * from "./Quote";

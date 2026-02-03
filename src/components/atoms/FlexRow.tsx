@@ -9,7 +9,7 @@ const variants = {
 /** FlexRow
  * Flexbox row
  *
- * @param as {string | ReactComponent} (default: a) what DOM element or React component to render as
+ * @param as {string | ReactComponent} (default: div) what DOM element or React component to render as
  * @param variant {string} (default: default) Variants: default
  *
  * @example

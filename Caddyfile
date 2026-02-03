@@ -1,0 +1,3 @@
+thune.io {
+  reverse_proxy localhost:3000
+}
