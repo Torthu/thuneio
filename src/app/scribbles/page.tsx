@@ -14,6 +14,21 @@ export default function DesignSystems() {
 
       <FlexCol variant="tight">
         <H2>
+          <A href="/scribbles/engineering-in-the-age-of-ai">
+            Engineering in the age of AI
+          </A>
+        </H2>
+        <FlexRow className="flex-col md:flex-row gap-2">
+          <DateDisplay as="span" date={new Date("2026-12-09")} />
+          <span>
+            Going from programmer to agent tech lead: intent, taste,
+            constraints and foundation.
+          </span>
+        </FlexRow>
+      </FlexCol>
+
+      <FlexCol variant="tight">
+        <H2>
           <A href="/scribbles/composable-react-components">
             Composable React Components
           </A>
