@@ -91,24 +91,24 @@ export default function DigitalUavhengighet() {
           følgende applikasjoner, ville disse fungert uten Google og Apple?
         </P>
         <ol>
-          <Li>BankID (Autentisering)</Li>
-          <Li>Entur (Transport)</Li>
-          <Li>Helsenorge (Informasjon)</Li>
-          <Li>Nordea Mobile (Bank)</Li>
-          <Li>Nordnet (Bank)</Li>
-          <Li>Norwegian (Transport)</Li>
-          <Li>Politiloggen (Informasjon)</Li>
-          <Li>Posten (logistikk)</Li>
-          <Li>PostNord Norge (Logistikk)</Li>
-          <Li>Ruter (Transport)</Li>
-          <Li>RuterBillett (Transport)</Li>
-          <Li>Skyss Billett (Transport)</Li>
-          <Li>Sparebank1 Engangskode (Autentisering)</Li>
-          <Li>Sparebanken Norge (Bank)</Li>
-          <Li>Sparebank1 Mobilbank (Bank)</Li>
-          <Li>Vigilo (Informasjon)</Li>
-          <Li>Vipps (Bank)</Li>
-          <Li>Vy (Transport)</Li>
+          <Li variant="decimal">BankID (Autentisering)</Li>
+          <Li variant="decimal">Entur (Transport)</Li>
+          <Li variant="decimal">Helsenorge (Informasjon)</Li>
+          <Li variant="decimal">Nordea Mobile (Bank)</Li>
+          <Li variant="decimal">Nordnet (Bank)</Li>
+          <Li variant="decimal">Norwegian (Transport)</Li>
+          <Li variant="decimal">Politiloggen (Informasjon)</Li>
+          <Li variant="decimal">Posten (logistikk)</Li>
+          <Li variant="decimal">PostNord Norge (Logistikk)</Li>
+          <Li variant="decimal">Ruter (Transport)</Li>
+          <Li variant="decimal">RuterBillett (Transport)</Li>
+          <Li variant="decimal">Skyss Billett (Transport)</Li>
+          <Li variant="decimal">Sparebank1 Engangskode (Autentisering)</Li>
+          <Li variant="decimal">Sparebanken Norge (Bank)</Li>
+          <Li variant="decimal">Sparebank1 Mobilbank (Bank)</Li>
+          <Li variant="decimal">Vigilo (Informasjon)</Li>
+          <Li variant="decimal">Vipps (Bank)</Li>
+          <Li variant="decimal">Vy (Transport)</Li>
         </ol>
       </Section>
 

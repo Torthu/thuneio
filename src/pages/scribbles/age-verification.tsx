@@ -40,9 +40,9 @@ export default function Page() {
 
       <SectionHeader>Further reading</SectionHeader>
       <ol>
-        <Li>https://en.wikipedia.org/wiki/Zero-knowledge_proof</Li>
-        <Li>https://ageverification.dev</Li>
-        <Li>
+        <Li variant="decimal">https://en.wikipedia.org/wiki/Zero-knowledge_proof</Li>
+        <Li variant="decimal">https://ageverification.dev</Li>
+        <Li variant="decimal">
           https://www.ageuk.org.uk/countydurham/about-us/news/articles/2025/age-verification-for-online-safety/
         </Li>
       </ol>
