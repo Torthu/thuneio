@@ -1,12 +1,12 @@
-import { BaseComponent, type BaseComponentProps } from "@torthu/jacketui-base";
+import { SubText, type SubTextProps } from "@torthu/jacketui-components";
 
-export interface DateDisplayProps extends BaseComponentProps {
+export interface DateDisplayProps extends SubTextProps {
   date: Date;
 }
 
 /** DateDisplay
  *
- * Use for a date as `YYYY-MM-DD`, in the build's local time zone.
+ * Use for a date as `YYYY-MM-DD`, in the build's local time zone, drawn as {@link SubText}.
  *
  * @param as (default: "time") the element or component to render as
  * @returns ReactNode
@@ -14,12 +14,12 @@ export interface DateDisplayProps extends BaseComponentProps {
  * @example
  *   <DateDisplay date={new Date("2026-12-09")} /> // => 2026-12-09
  */
-export function DateDisplay({ date, as = "time", className = "", ...rest }: DateDisplayProps) {
+export function DateDisplay({ date, as = "time", ...rest }: DateDisplayProps) {
   const isoDate = `${date.getFullYear()}-${`0${date.getMonth() + 1}`.slice(-2)}-${`0${date.getDate()}`.slice(-2)}`;
 
   return (
-    <BaseComponent as={as} dateTime={isoDate} className={`opacity-60 ${className}`} {...rest}>
+    <SubText as={as} dateTime={isoDate} {...rest}>
       {isoDate}
-    </BaseComponent>
+    </SubText>
   );
 }
