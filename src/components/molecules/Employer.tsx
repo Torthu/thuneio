@@ -1,47 +1,37 @@
-"use client";
+import { FlexCol, H3 } from "@torthu/jacketui-components";
+import type { CvEmployer } from "@/data/cvdata";
+import { CvDateRange } from "./CvDateRange";
+import { CvEntry, type CvEntryProps } from "./CvEntry";
 
-import { useState } from "react";
-import { Button, FlexCol, FlexRow } from "../atoms";
-import CvDateRange from "./CvDateRange";
-import CvCard from "../atoms/CvCard";
-import ChevronToggle from "../atoms/ChevronToggle";
+export interface EmployerProps extends Omit<CvEntryProps, "heading"> {
+  employer: CvEmployer;
+}
 
-export default function Employer({
-  lang,
-  company,
-  role,
-  summary,
-  industry,
-  start,
-  end,
-}: any) {
-  const [toggle, setToggle] = useState<boolean>(false);
-
+/** Employer
+ *
+ * Use for a job on the CV: its dates, role and company, with the summary in its details.
+ *
+ * @returns ReactNode
+ *
+ * @example
+ *   <Employer employer={cvdata.employers[0]} lang="en" />
+ */
+export function Employer({ employer, lang, ...rest }: EmployerProps) {
   return (
-    <CvCard
-      as={Button}
-      variant={toggle ? "interactive-active" : "interactive"}
-      onClick={() => setToggle(!toggle)}
-    >
-      <FlexRow className="items-center justify-between gap-2">
-        <FlexCol as="h3">
-          <CvDateRange start={start} end={end} />
-          <div className="text-xl font-extrabold print:font-bold print:text-sm">
-            {role[lang]}
-          </div>
-          <div>
-            @ {company} ({industry[lang]})
-          </div>
+    <CvEntry
+      lang={lang}
+      heading={
+        <FlexCol>
+          <CvDateRange start={employer.start} end={employer.end} />
+          <H3>{employer.role[lang]}</H3>
+          <span>
+            @ {employer.company} ({employer.industry[lang]})
+          </span>
         </FlexCol>
-        <ChevronToggle toggle={toggle} />
-      </FlexRow>
-      <div
-        className={`border-l-2 border-gray-600 px-2 mt-2 ${
-          toggle ? "" : "hidden"
-        } print:block print:border-0 print:px-0`}
-      >
-        {summary[lang]}
-      </div>
-    </CvCard>
+      }
+      {...rest}
+    >
+      <div>{employer.summary[lang]}</div>
+    </CvEntry>
   );
 }

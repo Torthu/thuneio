@@ -1,25 +1,32 @@
-import { Avatar, Button } from "../atoms";
-import { FlexRow } from "@torthu/jacketui-components";
+import { A, AvatarImage, FlexRow, type FlexRowProps } from "@torthu/jacketui-components";
 
-const NavItem = (props: any) => (
-  <Button variant="navigation" as="a" {...props} className="" />
-);
-
-export default function TopNavigation() {
+/** TopNavigation
+ *
+ * The site header: the avatar and name linking home, then links to the CV and the scribbles.
+ * Hidden in print.
+ *
+ * @param as (default: "nav") the element or component to render as
+ * @returns ReactNode
+ */
+export function TopNavigation({ as = "nav", className = "", ...rest }: FlexRowProps) {
   return (
-    <FlexRow className="mx-auto gap-2 w-full p-4 border-b border-gray-400 dark:border-gray-600 print:hidden items-center justify-between">
-      <FlexRow as="a" href="/" className="items-center gap-2">
-        <Avatar
-          variant="small"
-          className="print:w-16 print:h-16"
-          avatar="/torstein.jpeg"
-        />
-        <div className="text-lg">Torstein Thune</div>
+    <FlexRow
+      as={as}
+      className={`w-full items-center justify-between gap-2 border-b border-gray-400 p-4 dark:border-gray-600 print:hidden ${className}`}
+      {...rest}
+    >
+      <FlexRow as="a" href="/" variant="tight" className="items-center">
+        <AvatarImage src="/torstein.jpeg" />
+        <span className="text-lg">Torstein Thune</span>
       </FlexRow>
 
-      <FlexRow className="gap-2 justify-end">
-        <NavItem href="/cv">CV</NavItem>
-        <NavItem href="/scribbles">Scribbles</NavItem>
+      <FlexRow variant="tight" className="justify-end">
+        <A variant="navigation" href="/cv">
+          CV
+        </A>
+        <A variant="navigation" href="/scribbles">
+          Scribbles
+        </A>
       </FlexRow>
     </FlexRow>
   );

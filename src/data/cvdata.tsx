@@ -1,6 +1,71 @@
-import { A, P } from "../components/atoms";
+import type { ReactNode } from "react";
+import { A, P } from "@torthu/jacketui-components";
 
-const data = {
+/** The languages the CV is written in. */
+export type Lang = "no" | "en";
+
+/** A value written once per {@link Lang}. */
+export type Localized<T> = Record<Lang, T>;
+
+/** CvEducation
+ *
+ * A degree on the CV.
+ */
+export interface CvEducation {
+  start: Date;
+  end: Date;
+  institution: Localized<string>;
+  degree: Localized<string>;
+}
+
+/** CvEmployer
+ *
+ * A job on the CV. An `end` of `new Date()` reads as ongoing.
+ */
+export interface CvEmployer {
+  company: string;
+  industry: Localized<string>;
+  start: Date;
+  end: Date;
+  role: Localized<string>;
+  summary: Localized<ReactNode>;
+}
+
+/** CvProject
+ *
+ * A project on the CV, for a client or as a hobby.
+ */
+export interface CvProject {
+  start: Date;
+  end: Date;
+  /** (optional) Who the project was for. */
+  client?: string;
+  /** (optional) Who employed Torstein on the project. Not shown. */
+  employer?: string;
+  title: Localized<string>;
+  industry?: Localized<string>;
+  role?: Localized<string>;
+  technologies: string[];
+  summary: Localized<ReactNode>;
+}
+
+/** CvContent
+ *
+ * Everything the CV shows.
+ */
+export interface CvContent {
+  summary: Localized<ReactNode>;
+  education: CvEducation[];
+  employers: CvEmployer[];
+  hobbyProjects: CvProject[];
+  projects: CvProject[];
+}
+
+/** cvdata
+ *
+ * The content of Torstein's CV.
+ */
+export const cvdata: CvContent = {
   summary: {
     no: (
       <>
@@ -467,5 +532,3 @@ const data = {
     },
   ],
 };
-
-export default data;

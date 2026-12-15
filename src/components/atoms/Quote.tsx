@@ -1,21 +1,22 @@
-import BaseComponent, { BaseComponentProps } from "./BaseComponent";
+import { Card, type CardProps } from "@torthu/jacketui-components";
 
-/** H2
- * subheader - text-xl font-extralight
+/** Quote
  *
- * @param as string | ReactComponent (default: "h1") Which DOM/React component to render as
+ * Use for a quotation set apart from the running text.
+ *
+ * @param as (default: "blockquote") the element or component to render as
+ * @returns ReactNode
  *
  * @example
- *   <H2 as="h1">h1 with h2 styling</H1>
- *
- * @returns ReactNode
+ *   <Quote>Composition is the essence of programming.</Quote>
  */
-export default function Quote({
-  className = "",
-  as = "blockquote",
-  ...rest
-}: BaseComponentProps) {
-  className = `text-lg my-4 p-4 bg-black/10 shadow-lg border border-white/10 rounded ${className}`;
-
-  return <BaseComponent {...rest} className={className} as={as} />;
+export function Quote({ as = "blockquote", className = "", ...rest }: CardProps) {
+  return (
+    <Card
+      as={as}
+      variant="text"
+      className={`my-4 bg-jui-tint/5 text-lg shadow-lg ${className}`}
+      {...rest}
+    />
+  );
 }

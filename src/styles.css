@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "@torthu/jacketui-components/tokens.css";
+@source "../node_modules/@torthu/jacketui-components/dist";
+
+@layer base {
+  /* Tailwind 4 gives buttons the default cursor. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}

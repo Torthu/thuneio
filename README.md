@@ -1,3 +1,3 @@
 # Thune.io
 
-This is my personal website, built with Next.js and Tailwind CSS.
+This is my personal website, built with Waku, Tailwind CSS and JacketUI.
