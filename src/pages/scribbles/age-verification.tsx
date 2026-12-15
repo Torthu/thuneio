@@ -1,11 +1,12 @@
-import { H1, Li, P, SectionHeader } from "@torthu/jacketui-components";
+import { Li, P, SectionHeader } from "@torthu/jacketui-components";
+import { ScribbleHeader } from "@/components";
 
 export default function Page() {
   return (
     <>
       <title>Age verification in the EEA | Thune.io</title>
       <meta name="description" content="Personal website of Torstein Thune" />
-      <H1>Age verification in the EEA</H1>
+      <ScribbleHeader>Age verification in the EEA</ScribbleHeader>
 
       <P>
         I&apos;m not necessarily opposed to having an age check mechanism but it

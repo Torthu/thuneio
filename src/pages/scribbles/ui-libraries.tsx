@@ -1,11 +1,12 @@
-import { A, FlexCol, H1, P, SectionHeader } from "@torthu/jacketui-components";
+import { A, FlexCol, P, SectionHeader } from "@torthu/jacketui-components";
+import { ScribbleHeader } from "@/components";
 
 export default function UILibraries() {
   return (
     <>
       <title>UI Libraries | Thune.io</title>
       <meta name="description" content="Personal website of Torstein Thune" />
-      <H1>UI Libraries</H1>
+      <ScribbleHeader>UI Libraries</ScribbleHeader>
 
       <P>
         This is a collection of interesting component libraries for my own

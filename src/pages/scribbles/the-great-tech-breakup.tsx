@@ -1,11 +1,12 @@
-import { FlexCol, H1, P, Section, SectionHeader } from "@torthu/jacketui-components";
+import { FlexCol, P, Section, SectionHeader } from "@torthu/jacketui-components";
+import { ScribbleHeader } from "@/components";
 
 export default function TheGreatTechBreakup() {
   return (
     <FlexCol as="article" variant="loose">
       <title>The Great Tech Breakup | Thune.io</title>
       <meta name="description" content="It is time for us Europeans to break up with America." />
-      <H1>The Great Tech Breakup</H1>
+      <ScribbleHeader>The Great Tech Breakup</ScribbleHeader>
       <P>
         During the span of my life I've seen a deepening dependency on American
         tech here in Europe. Having been a largely good relationship, it is

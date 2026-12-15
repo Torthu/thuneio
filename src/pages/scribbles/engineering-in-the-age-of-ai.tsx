@@ -1,15 +1,21 @@
-import { FlexCol, FlexRow, H1, Li, P, Section, SectionHeader } from "@torthu/jacketui-components";
-import { DateDisplay } from "@/components";
+import { FlexCol, FlexRow, Li, P, Section, SectionHeader, SubText } from "@torthu/jacketui-components";
+import { DateDisplay, ScribbleHeader } from "@/components";
 
 export default function EngineeringInTheAgeOfAI() {
   return (
     <FlexCol as="article" variant="loose">
       <title>Engineering in the age of AI: evolving into an agent tech lead | Thune.io</title>
       <meta name="description" content="Going from programmer to agent tech lead: intent, taste, constraints and foundation." />
-      <H1>Engineering in the age of AI: evolving into an agent tech lead</H1>
-      <FlexRow variant="tight">
-        Published <DateDisplay as="span" date={new Date("2026-12-09")} />
-      </FlexRow>
+      <ScribbleHeader
+        subline={
+          <FlexRow variant="tight">
+            <SubText as="span">Published</SubText>
+            <DateDisplay date={new Date("2026-12-09")} />
+          </FlexRow>
+        }
+      >
+        Engineering in the age of AI: evolving into an agent tech lead
+      </ScribbleHeader>
 
       <Section>
         <P>

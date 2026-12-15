@@ -1,8 +1,9 @@
-import { A, FlexCol, H1, P, Section, SectionHeader } from "@torthu/jacketui-components";
+import { A, FlexCol, P, Section, SectionHeader } from "@torthu/jacketui-components";
+import { ScribbleHeader } from "@/components";
 
 export default function JankOps() {
   <FlexCol as="article" variant="loose">
-    <H1>Jank Ops</H1>
+    <ScribbleHeader>Jank Ops</ScribbleHeader>
     <P>
       React recently experienced a{" "}
       <A href="https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components">

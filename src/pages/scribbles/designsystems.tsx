@@ -1,11 +1,12 @@
-import { A, FlexCol, H1, Li, P, Section, SectionHeader } from "@torthu/jacketui-components";
+import { A, FlexCol, Li, P, Section, SectionHeader } from "@torthu/jacketui-components";
+import { ScribbleHeader } from "@/components";
 
 export default function DesignSystems() {
   return (
     <FlexCol as="article" variant="loose">
       <title>Design Systems | Thune.io</title>
       <meta name="description" content="A quick list of design systems for future inspiration." />
-      <H1>Design systems</H1>
+      <ScribbleHeader>Design systems</ScribbleHeader>
       <P>
         This is my personal collection of design systems from both the public
         and private sectors, both foreign and domestic (Norwegian).

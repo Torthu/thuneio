@@ -1,16 +1,23 @@
-import { A, FlexCol, FlexRow, H1, Li, P, Section, SectionHeader } from "@torthu/jacketui-components";
-import { DateDisplay } from "@/components";
+import { A, FlexCol, FlexRow, Li, P, Section, SectionHeader, SubText } from "@torthu/jacketui-components";
+import { DateDisplay, ScribbleHeader } from "@/components";
 
 export default function DigitalUavhengighet() {
   return (
     <FlexCol as="article" variant="loose">
       <title>Digital uavhengighet: hva med alle disse viktige appene da? | Thune.io</title>
       <meta name="description" content="Vi har solgt sjelen til amerikanske IT-monopolister, er det så lurt da?" />
-      <H1>Digital uavhengighet: hva med alle disse viktige appene da?</H1>
-      <FlexRow variant="tight">
-        Publisert <DateDisplay as="span" date={new Date("2025-09-30")} />
-        Oppdatert <DateDisplay as="span" date={new Date("2025-10-03")} />
-      </FlexRow>
+      <ScribbleHeader
+        subline={
+          <FlexRow variant="tight">
+            <SubText as="span">Publisert</SubText>
+            <DateDisplay date={new Date("2025-09-30")} />
+            <SubText as="span">Oppdatert</SubText>
+            <DateDisplay date={new Date("2025-10-03")} />
+          </FlexRow>
+        }
+      >
+        Digital uavhengighet: hva med alle disse viktige appene da?
+      </ScribbleHeader>
       <P>
         Kritisk norsk infrastruktur som BankID må fungere, uavhengig av
         politiske vinder i verden, men vi har solgt sjelen til amerikanske

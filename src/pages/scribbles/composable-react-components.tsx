@@ -1,5 +1,5 @@
-import { A, Code, FlexCol, H1, H3, P, Section, SectionHeader } from "@torthu/jacketui-components";
-import { CodeBlock, Quote } from "@/components";
+import { A, Code, FlexCol, H3, P, Section, SectionHeader } from "@torthu/jacketui-components";
+import { CodeBlock, Quote, ScribbleHeader } from "@/components";
 
 const codeExample = `const scream = str => str.toUpperCase();
 const exclaim = str => \`\${str}!\`;
@@ -130,7 +130,7 @@ export default function Page() {
     <FlexCol as="article" variant="loose">
       <title>Composable React Components | Thune.io</title>
       <meta name="description" content="Exploring composition in React components and proposing patterns to achieve it." />
-      <H1>Composable React Components</H1>
+      <ScribbleHeader>Composable React Components</ScribbleHeader>
       This blog post will explore composition in React components and propose a
       few patterns to achieve it.
       <Section>
