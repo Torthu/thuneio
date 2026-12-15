@@ -46,7 +46,15 @@ export function CvProfile({ lang, className = "", ...rest }: CvProfileProps) {
       </FlexCol>
 
       <FlexRow className="justify-center gap-2 text-center lg:w-44 lg:flex-col lg:text-left print:hidden">
-        <Button as="a" variant="primary" className="w-44 px-4 py-2" href="https://github.com/torthu">
+        <Button as="a" variant="primary" className="w-44 px-4 py-2" href="https://code.thune.io">
+          Forgejo
+        </Button>
+        <Button
+          as="a"
+          variant="primary"
+          className="w-44 px-4 py-2"
+          href="https://github.com/torthu"
+        >
           GitHub
         </Button>
         <Button
