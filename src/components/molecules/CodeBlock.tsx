@@ -1,6 +1,7 @@
 import { BaseComponent, type BaseComponentProps } from "@torthu/jacketui-base";
-import SyntaxHighlighter from "react-syntax-highlighter";
-import { atomOneDark } from "react-syntax-highlighter/dist/esm/styles/hljs";
+// The package index also defines class-based highlighters, which break in server components.
+import SyntaxHighlighter from "react-syntax-highlighter/dist/esm/default-highlight";
+import atomOneDark from "react-syntax-highlighter/dist/esm/styles/hljs/atom-one-dark";
 
 export interface CodeBlockProps extends BaseComponentProps {
   language: string;
