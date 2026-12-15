@@ -2,7 +2,32 @@
 @import "@torthu/jacketui-components/tokens.css";
 @source "../node_modules/@torthu/jacketui-components/dist";
 
+/* Dark when the reader picks it, or follows a dark system without picking light. Print stays
+   light. */
+@custom-variant dark {
+  @media screen {
+    &:where([data-theme="dark"], [data-theme="dark"] *) {
+      @slot;
+    }
+    @media (prefers-color-scheme: dark) {
+      &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+        @slot;
+      }
+    }
+  }
+}
+
 @layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
   /* Tailwind 4 gives buttons the default cursor. */
   button:not(:disabled),
   [role="button"]:not(:disabled) {
