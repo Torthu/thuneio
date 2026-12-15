@@ -1,4 +1,4 @@
-import { A, FlexCol, H1, H3, P, Section, SectionHeader } from "@torthu/jacketui-components";
+import { A, Code, FlexCol, H1, H3, P, Section, SectionHeader } from "@torthu/jacketui-components";
 import { CodeBlock, Quote } from "@/components";
 
 const codeExample = `const scream = str => str.toUpperCase();
@@ -186,7 +186,9 @@ export default function Page() {
           <br /> Render as you wish
         </Quote>
 
-        <H3>Dynamic props: the magic ...rest &quot;splat&quot;</H3>
+        <H3>
+          Dynamic props: the magic <Code>...rest</Code> &quot;splat&quot;
+        </H3>
         <P>Making the props dynamic is easier, we simply splat and pass on.</P>
         <CodeBlock code={dynamicFunctionCall} language="javascript" />
         <P>
@@ -264,9 +266,9 @@ export default function Page() {
         <CodeBlock code={composingStylesExample} language="javascript" />
         <P>
           This lets us create reusable components with composable styling, with
-          the passed className (as long as it is added to the end) being more
-          significant the further out in the React component hierarchy that it
-          is passed.
+          the passed <Code>className</Code> (as long as it is added to the end)
+          being more significant the further out in the React component
+          hierarchy that it is passed.
         </P>
 
         <Quote>
@@ -378,9 +380,11 @@ export default function Page() {
         </P>
 
         <P>
-          We have talked about how to make a base component that takes in as=""
-          (which component to render as), className="" (a composable class list
-          that is merged), children and ...rest and passes them on to react-dom.
+          We have talked about how to make a base component that takes in{" "}
+          <Code>as=&quot;&quot;</Code> (which component to render as),{" "}
+          <Code>className=&quot;&quot;</Code> (a composable class list that is
+          merged), <Code>children</Code> and <Code>...rest</Code> and passes them
+          on to react-dom.
         </P>
 
         <P>
