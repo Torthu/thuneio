@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { AcademicCapIcon, BuildingOfficeIcon } from "@heroicons/react/24/solid";
-import { FlexCol, SectionHeader, type FlexColProps } from "@torthu/jacketui-components";
+import { FlexCol, SectionHeader, Timeline, type FlexColProps } from "@torthu/jacketui-components";
 import { ComputerDesktopIcon } from "@torthu/jacketui-components/icons";
+import { CvTimelineItem } from "@/components/molecules/CvTimelineItem";
 import { Education } from "@/components/molecules/Education";
 import { Employer } from "@/components/molecules/Employer";
 import { Project } from "@/components/molecules/Project";
@@ -36,7 +37,8 @@ export interface CvDetailsProps extends FlexColProps {
 
 /** CvDetails
  *
- * The CV's main column: the summary, technologies, education, employers and projects.
+ * The CV's main column: the summary and technologies, then the education, employers and projects,
+ * each on a timeline.
  *
  * @returns ReactNode
  */
@@ -53,30 +55,46 @@ export function CvDetails({ lang, className = "", ...rest }: CvDetailsProps) {
       <CvSectionHeader icon={<AcademicCapIcon className={iconClasses} />}>
         {headings.education[lang]}
       </CvSectionHeader>
-      {cvdata.education.map((education, i) => (
-        <Education key={`education-${i}`} education={education} lang={lang} />
-      ))}
+      <Timeline>
+        {cvdata.education.map((education, i) => (
+          <CvTimelineItem key={i}>
+            <Education education={education} lang={lang} />
+          </CvTimelineItem>
+        ))}
+      </Timeline>
 
       <CvSectionHeader icon={<BuildingOfficeIcon className={iconClasses} />}>
         {headings.employers[lang]}
       </CvSectionHeader>
-      {cvdata.employers.map((employer, i) => (
-        <Employer key={`employer-${i}`} employer={employer} lang={lang} />
-      ))}
+      <Timeline>
+        {cvdata.employers.map((employer, i) => (
+          <CvTimelineItem key={i} ongoing={!employer.end}>
+            <Employer employer={employer} lang={lang} />
+          </CvTimelineItem>
+        ))}
+      </Timeline>
 
       <CvSectionHeader icon={<ComputerDesktopIcon className={iconClasses} />}>
         {headings.projects[lang]}
       </CvSectionHeader>
-      {cvdata.projects.map((project, i) => (
-        <Project key={`project-${i}`} project={project} lang={lang} />
-      ))}
+      <Timeline>
+        {cvdata.projects.map((project, i) => (
+          <CvTimelineItem key={i} ongoing={!project.end}>
+            <Project project={project} lang={lang} />
+          </CvTimelineItem>
+        ))}
+      </Timeline>
 
       <CvSectionHeader icon={<ComputerDesktopIcon className={iconClasses} />}>
         {headings.hobbyProjects[lang]}
       </CvSectionHeader>
-      {cvdata.hobbyProjects.map((project, i) => (
-        <Project key={`hobby-project-${i}`} project={project} lang={lang} />
-      ))}
+      <Timeline>
+        {cvdata.hobbyProjects.map((project, i) => (
+          <CvTimelineItem key={i} ongoing={!project.end}>
+            <Project project={project} lang={lang} />
+          </CvTimelineItem>
+        ))}
+      </Timeline>
     </FlexCol>
   );
 }

@@ -1,8 +1,8 @@
-import { Card, H3, type CardProps } from "@torthu/jacketui-components";
+import { FlexCol, H3, type FlexColProps } from "@torthu/jacketui-components";
 import type { CvEducation, Lang } from "@/data/cvdata";
 import { CvDateRange } from "./CvDateRange";
 
-export interface EducationProps extends CardProps {
+export interface EducationProps extends FlexColProps {
   education: CvEducation;
   lang: Lang;
 }
@@ -18,10 +18,10 @@ export interface EducationProps extends CardProps {
  */
 export function Education({ education, lang, className = "", ...rest }: EducationProps) {
   return (
-    <Card className={`flex flex-col print:border-0 print:p-0 ${className}`} {...rest}>
+    <FlexCol className={className} {...rest}>
       <CvDateRange start={education.start} end={education.end} />
       <H3>{education.degree[lang]}</H3>
       <span>@ {education.institution[lang]}</span>
-    </Card>
+    </FlexCol>
   );
 }

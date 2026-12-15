@@ -1,13 +1,7 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
-import {
-  Card,
-  DisclosureButton,
-  FlexCol,
-  FlexRow,
-  type CardProps,
-} from "@torthu/jacketui-components";
+import { DisclosureButton, FlexCol, FlexRow, type FlexColProps } from "@torthu/jacketui-components";
 import type { Lang, Localized } from "@/data/cvdata";
 
 const detailsLabels: Localized<string> = { no: "Vis detaljer", en: "Show details" };
@@ -15,7 +9,7 @@ const detailsLabels: Localized<string> = { no: "Vis detaljer", en: "Show details
 // The button's ::after spans the heading row, so a click anywhere on the row toggles.
 const spanHeadingRow = "after:absolute after:inset-0";
 
-export interface CvEntryProps extends CardProps {
+export interface CvEntryProps extends FlexColProps {
   heading: ReactNode;
   lang: Lang;
 }
@@ -38,7 +32,7 @@ export function CvEntry({ heading, lang, children, className = "", ...rest }: Cv
   const detailsId = useId();
 
   return (
-    <Card className={`flex flex-col print:border-0 print:p-0 ${className}`} {...rest}>
+    <FlexCol className={className} {...rest}>
       <FlexRow variant="relaxed" className="relative items-center justify-between">
         {heading}
         <DisclosureButton
@@ -56,6 +50,6 @@ export function CvEntry({ heading, lang, children, className = "", ...rest }: Cv
       >
         {children}
       </FlexCol>
-    </Card>
+    </FlexCol>
   );
 }

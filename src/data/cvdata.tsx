@@ -20,13 +20,14 @@ export interface CvEducation {
 
 /** CvEmployer
  *
- * A job on the CV. An `end` of `new Date()` reads as ongoing.
+ * A job on the CV.
  */
 export interface CvEmployer {
   company: string;
   industry: Localized<string>;
   start: Date;
-  end: Date;
+  /** (optional) When it ended; absent while ongoing. */
+  end?: Date;
   role: Localized<string>;
   summary: Localized<ReactNode>;
 }
@@ -37,7 +38,8 @@ export interface CvEmployer {
  */
 export interface CvProject {
   start: Date;
-  end: Date;
+  /** (optional) When it ended; absent while ongoing. */
+  end?: Date;
   /** (optional) Who the project was for. */
   client?: string;
   /** (optional) Who employed Torstein on the project. Not shown. */
@@ -136,7 +138,6 @@ export const cvdata: CvContent = {
       company: "REN AS",
       industry: { no: "Energi", en: "Energy" },
       start: new Date(2025, 1),
-      end: new Date(),
       role: {
         no: "Seniorutvikler",
         en: "Senior Developer",
@@ -269,7 +270,6 @@ export const cvdata: CvContent = {
   hobbyProjects: [
     {
       start: new Date(2020, 9),
-      end: new Date(),
       client: undefined,
       employer: undefined,
       title: { no: "Microbrew.it", en: "Microbrew.it" },
@@ -292,7 +292,6 @@ export const cvdata: CvContent = {
   projects: [
     {
       start: new Date(2025, 1),
-      end: new Date(),
       client: "REN AS",
       employer: "REN AS",
       title: { no: "Netlin", en: "Netlin" },
