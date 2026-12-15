@@ -10,7 +10,7 @@ export default async function RootElement({ children }: { children: ReactNode })
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <link rel="icon" href="/favicon.ico" />
         </head>
-        <body className="bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-white">
+        <body className="bg-jui-surface text-jui-fg">
           {children}
         </body>
       </html>

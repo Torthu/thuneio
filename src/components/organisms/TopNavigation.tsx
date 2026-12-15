@@ -12,7 +12,7 @@ export function TopNavigation({ as = "nav", className = "", ...rest }: FlexRowPr
   return (
     <FlexRow
       as={as}
-      className={`w-full items-center justify-between gap-2 border-b border-gray-400 p-4 dark:border-gray-600 print:hidden ${className}`}
+      className={`w-full items-center justify-between gap-2 border-b border-jui-fg/20 p-4 print:hidden ${className}`}
       {...rest}
     >
       <FlexRow as="a" href="/" variant="tight" className="items-center">

@@ -23,7 +23,7 @@ export function CodeBlock({ language, code, as = "div", className = "", ...rest 
   return (
     <BaseComponent
       as={as}
-      className={`rounded-sm border border-l-2 border-slate-700 border-l-blue-500 shadow-sm ${className}`}
+      className={`rounded-sm border border-l-2 border-jui-fg/20 border-l-jui-primary shadow-sm ${className}`}
       {...rest}
     >
       <SyntaxHighlighter style={atomOneDark} language={language}>
