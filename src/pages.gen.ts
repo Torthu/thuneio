@@ -5,8 +5,6 @@ import type { PathsForPages } from 'waku/router';
 
 // prettier-ignore
 type Page =
-| { path: '/404'; render: 'static' }
-| { path: '/cv'; render: 'static' }
 | { path: '/'; render: 'static' }
 | { path: '/scribbles/age-verification'; render: 'static' }
 | { path: '/scribbles/composable-react-components'; render: 'static' }
@@ -16,12 +14,14 @@ type Page =
 | { path: '/scribbles'; render: 'static' }
 | { path: '/scribbles/jank-ops'; render: 'static' }
 | { path: '/scribbles/the-great-tech-breakup'; render: 'static' }
-| { path: '/scribbles/ui-libraries'; render: 'static' };
+| { path: '/scribbles/ui-libraries'; render: 'static' }
+| { path: '/404'; render: 'static' }
+| { path: '/cv'; render: 'static' };
 
 // prettier-ignore
 type Layout =
 | { path: '/' }
-| { path: '/scribbles' };
+| { path: '/' };
 
 // prettier-ignore
 declare module 'waku/router' {
