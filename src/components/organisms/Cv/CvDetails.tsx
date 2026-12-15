@@ -1,10 +1,7 @@
 import type { ReactNode } from "react";
-import {
-  AcademicCapIcon,
-  BuildingOfficeIcon,
-  ComputerDesktopIcon,
-} from "@heroicons/react/24/solid";
+import { AcademicCapIcon, BuildingOfficeIcon } from "@heroicons/react/24/solid";
 import { FlexCol, SectionHeader, type FlexColProps } from "@torthu/jacketui-components";
+import { ComputerDesktopIcon } from "@torthu/jacketui-components/icons";
 import { Education } from "@/components/molecules/Education";
 import { Employer } from "@/components/molecules/Employer";
 import { Project } from "@/components/molecules/Project";
