@@ -1,5 +1,4 @@
 import {
-  A,
   AvatarImage,
   Button,
   FlexCol,
@@ -7,12 +6,9 @@ import {
   H1,
   type FlexColProps,
 } from "@torthu/jacketui-components";
-import type { Lang, Localized } from "@/data/cvdata";
+import { cvdata, type Lang } from "@/data/cvdata";
 
-const jobTitles: Localized<string> = {
-  no: "Senior frontend-utvikler",
-  en: "Senior Front-end developer",
-};
+const currentEmployer = cvdata.employers.find((employer) => !employer.end);
 
 export interface CvProfileProps extends FlexColProps {
   lang: Lang;
@@ -20,8 +16,8 @@ export interface CvProfileProps extends FlexColProps {
 
 /** CvProfile
  *
- * The CV's side column: Torstein's picture, name, title and motto, then links to GitHub and
- * LinkedIn.
+ * The CV's side column: Torstein's picture, name, his current role and employer from cvdata, and
+ * motto, then links to Forgejo, GitHub and LinkedIn.
  *
  * @returns ReactNode
  */
@@ -35,12 +31,12 @@ export function CvProfile({ lang, className = "", ...rest }: CvProfileProps) {
         <AvatarImage variant="huge" src="/torstein.jpeg" className="print:h-16 print:w-16" />
         <H1 className="flex flex-col items-center justify-center gap-2 text-center print:items-start print:gap-1 print:text-left">
           <span>Torstein Thune</span>
-          <span className="text-lg font-light">
-            {jobTitles[lang]}
-            <span className="block">
-              @ <A href="https://ren.no">REN AS</A>
+          {currentEmployer && (
+            <span className="text-lg font-light">
+              {currentEmployer.role[lang]}
+              <span className="block">@ {currentEmployer.company}</span>
             </span>
-          </span>
+          )}
         </H1>
         &quot;I fight for the user&quot;
       </FlexCol>
