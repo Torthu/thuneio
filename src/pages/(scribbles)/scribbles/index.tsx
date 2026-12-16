@@ -34,6 +34,7 @@ export default function ScribblesIndex() {
     <>
       <title>Torstein's scribbles</title>
       <meta name="description" content="A collection of notes and scribbles." />
+      <link rel="canonical" href="https://thune.io/" />
       <H1 className="mb-4">Notes and scribbles</H1>
 
       <FlexCol variant="relaxed">
