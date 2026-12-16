@@ -162,7 +162,7 @@ export const cvdata: CvContent = {
       company: "Rainfall",
       industry: { no: "Konsulenthus", en: "Consultancy" },
       start: new Date(2022, 6),
-      end: new Date(2024, 12),
+      end: new Date(2024, 11),
       role: {
         no: "Seniorkonsulent",
         en: "Senior Consultant",
