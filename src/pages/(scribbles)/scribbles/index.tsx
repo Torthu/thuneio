@@ -29,7 +29,7 @@ const scribbles = [
   },
 ];
 
-export default function DesignSystems() {
+export default function ScribblesIndex() {
   return (
     <>
       <title>Torstein's scribbles</title>
