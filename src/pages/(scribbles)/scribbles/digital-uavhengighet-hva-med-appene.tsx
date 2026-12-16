@@ -3,7 +3,7 @@ import { DateDisplay, ScribbleHeader } from "@/components";
 
 export default function DigitalUavhengighet() {
   return (
-    <FlexCol as="article" variant="loose">
+    <FlexCol as="article" variant="loose" lang="no">
       <title>Digital uavhengighet: hva med alle disse viktige appene da? | Thune.io</title>
       <meta name="description" content="Vi har solgt sjelen til amerikanske IT-monopolister, er det så lurt da?" />
       <ScribbleHeader
