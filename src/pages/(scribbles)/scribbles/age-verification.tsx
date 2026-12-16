@@ -1,5 +1,17 @@
-import { Li, P, SectionHeader } from "@torthu/jacketui-components";
+import { A, P, ReferenceSection, type ReferenceEntry } from "@torthu/jacketui-components";
 import { ScribbleHeader } from "@/components";
+
+const furtherReading: ReferenceEntry[] = [
+  "https://en.wikipedia.org/wiki/Zero-knowledge_proof",
+  "https://ageverification.dev",
+  "https://www.ageuk.org.uk/countydurham/about-us/news/articles/2025/age-verification-for-online-safety/",
+].map((url) => ({
+  note: (
+    <A variant="external" href={url} className="wrap-anywhere">
+      {url}
+    </A>
+  ),
+}));
 
 export default function Page() {
   return (
@@ -39,14 +51,7 @@ export default function Page() {
         isn&apos;t ready for implementation before a ZKP mechanism is in place.
       </P>
 
-      <SectionHeader>Further reading</SectionHeader>
-      <ol>
-        <Li variant="decimal">https://en.wikipedia.org/wiki/Zero-knowledge_proof</Li>
-        <Li variant="decimal">https://ageverification.dev</Li>
-        <Li variant="decimal">
-          https://www.ageuk.org.uk/countydurham/about-us/news/articles/2025/age-verification-for-online-safety/
-        </Li>
-      </ol>
+      <ReferenceSection labels={{ heading: "Further reading" }} entries={furtherReading} />
     </>
   );
 }
