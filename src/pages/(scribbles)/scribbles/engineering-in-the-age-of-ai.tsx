@@ -10,7 +10,7 @@ export default function EngineeringInTheAgeOfAI() {
         subline={
           <FlexRow variant="tight">
             <SubText as="span">Published</SubText>
-            <DateDisplay date={new Date("2026-12-09")} />
+            <DateDisplay date="2026-12-09" />
           </FlexRow>
         }
       >

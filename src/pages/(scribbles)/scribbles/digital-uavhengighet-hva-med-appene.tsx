@@ -10,9 +10,9 @@ export default function DigitalUavhengighet() {
         subline={
           <FlexRow variant="tight">
             <SubText as="span">Publisert</SubText>
-            <DateDisplay date={new Date("2025-09-30")} />
+            <DateDisplay date="2025-09-30" />
             <SubText as="span">Oppdatert</SubText>
-            <DateDisplay date={new Date("2025-10-03")} />
+            <DateDisplay date="2025-10-03" />
           </FlexRow>
         }
       >
@@ -166,7 +166,7 @@ export default function DigitalUavhengighet() {
       <SectionHeader>Endringslogg</SectionHeader>
       <ul>
         <Li>
-          <DateDisplay as="span" date={new Date("2025-10-03")} />: La til lenke
+          <DateDisplay as="span" date="2025-10-03" />: La til lenke
           til Forordning om digitale markeder (DMA) og sorterte applisten
           alfabetisk.
         </Li>

@@ -13,7 +13,7 @@ export type ScribbleHeaderProps = Omit<PageHeaderProps, "breadcrumbs">;
  * @returns ReactNode
  *
  * @example
- *   <ScribbleHeader subline={<DateDisplay date={new Date("2026-12-09")} />}>Jank Ops</ScribbleHeader>
+ *   <ScribbleHeader subline={<DateDisplay date="2026-12-09" />}>Jank Ops</ScribbleHeader>
  */
 export function ScribbleHeader({ as = "header", children, ...rest }: ScribbleHeaderProps) {
   return (

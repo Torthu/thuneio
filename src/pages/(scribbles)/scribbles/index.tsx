@@ -15,7 +15,7 @@ export default function DesignSystems() {
           </A>
         </H2>
         <FlexRow className="flex-col md:flex-row gap-2">
-          <DateDisplay as="span" date={new Date("2026-12-09")} />
+          <DateDisplay as="span" date="2026-12-09" />
           <span>
             Going from programmer to agent tech lead: intent, taste,
             constraints and foundation.
@@ -30,7 +30,7 @@ export default function DesignSystems() {
           </A>
         </H2>
         <FlexRow className="flex-col md:flex-row gap-2">
-          <DateDisplay as="span" date={new Date("2025-12-10")} />
+          <DateDisplay as="span" date="2025-12-10" />
           <span>Composability and reusability in React components.</span>
         </FlexRow>
       </FlexCol>
@@ -42,7 +42,7 @@ export default function DesignSystems() {
           </A>
         </H2>
         <FlexRow className="flex-col md:flex-row gap-2">
-          <DateDisplay as="span" date={new Date("2025-09-30")} />
+          <DateDisplay as="span" date="2025-09-30" />
           <span>
             {" "}
             Vi har solgt sjelen til amerikanske IT-monopolister, er det så lurt
@@ -56,7 +56,7 @@ export default function DesignSystems() {
           <A href="/scribbles/designsystems">Design Systems</A>
         </H2>
         <FlexRow className="flex-col md:flex-row gap-2">
-          <DateDisplay as="span" date={new Date("2023-09-04")} />
+          <DateDisplay as="span" date="2023-09-04" />
           <span>A quick list of design systems for future inspiration.</span>
         </FlexRow>
       </FlexCol>
