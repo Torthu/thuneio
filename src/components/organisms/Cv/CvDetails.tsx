@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 import { AcademicCapIcon, BuildingOfficeIcon } from "@heroicons/react/24/solid";
 import { FlexCol, SectionHeader, Timeline, type FlexColProps } from "@torthu/jacketui-components";
 import { ComputerDesktopIcon } from "@torthu/jacketui-components/icons";
-import { CvTimelineItem } from "@/components/molecules/CvTimelineItem";
-import { Education } from "@/components/molecules/Education";
-import { Employer } from "@/components/molecules/Employer";
-import { Project } from "@/components/molecules/Project";
 import { cvdata, type Lang, type Localized } from "@/data/cvdata";
+import { CvTimelineItem } from "./CvTimelineItem";
+import { Education } from "./Education";
+import { Employer } from "./Employer";
+import { Project } from "./Project";
 
 const headings = {
   technologies: { no: "Teknologi", en: "Technologies" },
