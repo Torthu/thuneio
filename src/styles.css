@@ -17,6 +17,9 @@
   }
 }
 
+/* The CV in English, chosen by data-cv-lang="en" on <html>. Without it the CV is Norwegian. */
+@custom-variant cv-en (&:where([data-cv-lang="en"] *));
+
 @layer base {
   :root {
     color-scheme: light dark;
