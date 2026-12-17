@@ -166,7 +166,7 @@ export default function DigitalUavhengighet() {
       <SectionHeader>Endringslogg</SectionHeader>
       <ul>
         <Li>
-          <DateDisplay as="span" date="2025-10-03" />: La til lenke
+          <DateDisplay date="2025-10-03" />: La til lenke
           til Forordning om digitale markeder (DMA) og sorterte applisten
           alfabetisk.
         </Li>
