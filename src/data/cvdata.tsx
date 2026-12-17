@@ -472,7 +472,7 @@ export const cvdata: CvContent = {
       role: { no: "Techlead, Arkitekt", en: "Tech Lead, Architect" },
       summary: {
         no: "Sixty ønsket å styrke sin posisjon som en ledende aktør innen brukergrensesnitt til smart tv applikasjoner. Som del av dette ble et «white label» TV-grensesnitt kalt Ease TV utviklet. Torstein sin rolle var å stå for arkitektur, inkludert modellering og abstraksjoner for interaksjon med både ulike innholds-APIer og ulike system-APIer på ulike smartplattformer. Torstein var også sentral i arbeidet med å få en egen system-wrapper-apk til Android-bokser å bli godkjent av Google.",
-        en: 'Sixty wanted to strengthen their position as a leading provider of UIs for smart tv/STB applications. As part of this a "white label" TV-UI called Ease TV was developed. Torstein&apos;s role was software architecture, including modelling and abstractons for consuming data from different content APIs and different system APIs on different platforms. Torstein was also central in the work on getting a system apk for Android TV boxes approved by Google.',
+        en: 'Sixty wanted to strengthen their position as a leading provider of UIs for smart tv/STB applications. As part of this a "white label" TV-UI called Ease TV was developed. Torstein\'s role was software architecture, including modelling and abstractions for consuming data from different content APIs and different system APIs on different platforms. Torstein was also central in the work on getting a system apk for Android TV boxes approved by Google.',
       },
     },
 
