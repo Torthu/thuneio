@@ -12,7 +12,6 @@ type Page =
 | { path: '/scribbles/digital-uavhengighet-hva-med-appene'; render: 'static' }
 | { path: '/scribbles/engineering-in-the-age-of-ai'; render: 'static' }
 | { path: '/scribbles'; render: 'static' }
-| { path: '/scribbles/jank-ops'; render: 'static' }
 | { path: '/scribbles/the-great-tech-breakup'; render: 'static' }
 | { path: '/scribbles/ui-libraries'; render: 'static' }
 | { path: '/404'; render: 'static' }
