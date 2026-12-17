@@ -37,23 +37,10 @@ chmod o+r /etc/apt/sources.list.d/caddy-stable.list
 sudo apt update
 sudo apt install caddy
 
-# 2. Configure Caddy
+# 2. Create the site root Caddy serves
+sudo mkdir -p /srv/thune.io
+
+# 3. Configure Caddy
 cp $REMOTE_PATH_TO_CODE/Caddyfile /etc/caddy/Caddyfile
 sudo systemctl enable caddy
 sudo systemctl restart caddy
-
-# Node.js
-curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
-sudo apt install nodejs
-
-# PM2
-sudo npm install pm2 -g
-
-# Start APP with PM2
-pm2 start $REMOTE_PATH_TO_CODE/ecosystem.config.js
-
-# Make PM2 service startup on boot
-pm2 startup
-
-# Save PM2 processes
-pm2 save

@@ -9,8 +9,8 @@
     "start": "waku start",
     "lint": "eslint .",
     "buildAndDeploy": "pnpm run build && pnpm run deploy",
-    "deploy": "rsync -avzP ./dist root@thune.io:thuneio",
-    "deployConfig": "rsync -avzP ./Caddyfile ./ecosystem.config.cjs root@thune.io:thuneio/"
+    "deploy": "rsync -avzP --delete ./dist/public/ root@thune.io:/srv/thune.io/",
+    "deployConfig": "rsync -avzP ./Caddyfile root@thune.io:thuneio/"
   },
   "dependencies": {
     "@heroicons/react": "2.2.0",
