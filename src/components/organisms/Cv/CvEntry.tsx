@@ -2,16 +2,13 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { DisclosureButton, FlexCol, FlexRow, type FlexColProps } from "@torthu/jacketui-components";
-import type { Lang, Localized } from "@/data/cvdata";
-
-const detailsLabels: Localized<string> = { no: "Vis detaljer", en: "Show details" };
 
 // The button's ::after spans the heading row, so a click anywhere on the row toggles.
 const spanHeadingRow = "after:absolute after:inset-0";
 
 export interface CvEntryProps extends FlexColProps {
   heading: ReactNode;
-  lang: Lang;
+  toggleLabel: string;
 }
 
 /** CvEntry
@@ -19,15 +16,16 @@ export interface CvEntryProps extends FlexColProps {
  * Use for an item on the CV whose details open below its heading. A click anywhere on the heading
  * row opens and closes them. Closed details are hidden, not unmounted, so print shows them.
  *
- * @param heading shown while closed, such as the dates, the title and where
- * @param lang the language of the toggle's label
+ * @param heading shown while closed, such as the dates, the title and where. It must not hold links
+ *   or other interactive content, because the toggle's ::after overlay covers the heading row.
+ * @param toggleLabel the toggle's accessible name, naming the entry, such as "Show details: Netlin"
  * @param children the details
  * @returns ReactNode
  *
  * @example
- *   <CvEntry heading={<H3>Netlin</H3>} lang="en">{summary}</CvEntry>
+ *   <CvEntry heading={<H3>Netlin</H3>} toggleLabel="Show details: Netlin">{summary}</CvEntry>
  */
-export function CvEntry({ heading, lang, children, className = "", ...rest }: CvEntryProps) {
+export function CvEntry({ heading, toggleLabel, children, className = "", ...rest }: CvEntryProps) {
   const [isOpen, setIsOpen] = useState(false);
   const detailsId = useId();
 
@@ -36,7 +34,7 @@ export function CvEntry({ heading, lang, children, className = "", ...rest }: Cv
       <FlexRow variant="relaxed" className="relative items-center justify-between">
         {heading}
         <DisclosureButton
-          label={detailsLabels[lang]}
+          label={toggleLabel}
           isOpen={isOpen}
           aria-controls={detailsId}
           onClick={() => setIsOpen(!isOpen)}

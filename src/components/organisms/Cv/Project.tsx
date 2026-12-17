@@ -1,12 +1,14 @@
 import { FlexCol, H3 } from "@torthu/jacketui-components";
-import type { CvProject, Localized } from "@/data/cvdata";
+import type { CvProject, Lang, Localized } from "@/data/cvdata";
 import { CvDateRange } from "./CvDateRange";
 import { CvEntry, type CvEntryProps } from "./CvEntry";
+import { detailsLabel } from "./helpers/detailsLabel";
 
 const roleLabels: Localized<string> = { no: "Rolle", en: "Role" };
 
-export interface ProjectProps extends Omit<CvEntryProps, "heading"> {
+export interface ProjectProps extends Omit<CvEntryProps, "heading" | "toggleLabel"> {
   project: CvProject;
+  lang: Lang;
 }
 
 /** Project
@@ -24,7 +26,7 @@ export function Project({ project, lang, ...rest }: ProjectProps) {
 
   return (
     <CvEntry
-      lang={lang}
+      toggleLabel={detailsLabel(lang, project.title[lang])}
       heading={
         <FlexCol>
           <CvDateRange start={project.start} end={project.end} />
