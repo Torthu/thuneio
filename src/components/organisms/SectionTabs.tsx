@@ -5,7 +5,7 @@ import { A, TabNav, type TabNavProps } from "@torthu/jacketui-components";
 
 const sections = [
   { label: "CV", href: "/cv", paths: /^\/cv\/?$/ },
-  { label: "Scribbles", href: "/scribbles", paths: /^\/($|scribbles(\/|$))/ },
+  { label: "Scribbles", href: "/", paths: /^\/($|scribbles(\/|$))/ },
 ];
 
 /** SectionTabs

@@ -1,6 +1,6 @@
 import { PageHeader, type PageHeaderProps } from "@torthu/jacketui-components";
 
-const scribbles = { label: "Scribbles", href: "/scribbles" };
+const scribbles = { label: "Scribbles", href: "/" };
 
 export type ScribbleHeaderProps = Omit<PageHeaderProps, "breadcrumbs">;
 
